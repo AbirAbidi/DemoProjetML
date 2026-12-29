@@ -1,0 +1,6 @@
+corpus_raw/
+data/embeddings_*.npz
+__pycache__/
+*.pyc
+brag-output/
+brag-output-v2/
