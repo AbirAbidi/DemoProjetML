@@ -1,0 +1,211 @@
+[
+ {
+  "id": "F1",
+  "category": "factuel",
+  "question": "Dans quel délai maximal le responsable du traitement doit-il notifier une violation de données personnelles à l'autorité de contrôle ?",
+  "gold": [
+   "RGPD-art33"
+  ],
+  "expect": [
+   "72heures|72h"
+  ]
+ },
+ {
+  "id": "F2",
+  "category": "factuel",
+  "question": "À partir de quel âge un enfant peut-il consentir seul au traitement de ses données pour un service en ligne selon le RGPD ?",
+  "gold": [
+   "RGPD-art8"
+  ],
+  "expect": [
+   "16ans"
+  ]
+ },
+ {
+  "id": "F3",
+  "category": "factuel",
+  "question": "Quel est le délai de réponse du responsable du traitement à une demande d'exercice de droits d'une personne concernée ?",
+  "gold": [
+   "RGPD-art12"
+  ],
+  "expect": [
+   "unmois"
+  ]
+ },
+ {
+  "id": "F4",
+  "category": "factuel",
+  "question": "Quel article du RGPD consacre le droit à l'effacement (« droit à l'oubli ») ?",
+  "gold": [
+   "RGPD-art17"
+  ],
+  "expect": [
+   "17"
+  ]
+ },
+ {
+  "id": "F5",
+  "category": "factuel",
+  "question": "À partir de quelle date l'AI Act est-il applicable de manière générale ?",
+  "gold": [
+   "AI Act-art113"
+  ],
+  "expect": [
+   "2aout2026"
+  ]
+ },
+ {
+  "id": "F6",
+  "category": "factuel",
+  "question": "Quelle obligation de transparence l'AI Act impose-t-il aux systèmes d'IA qui interagissent directement avec des personnes (par exemple un chatbot) ?",
+  "gold": [
+   "AI Act-art50"
+  ],
+  "expect": [
+   "inform.*interagi|interagi.*inform"
+  ]
+ },
+ {
+  "id": "F7",
+  "category": "factuel",
+  "question": "Quel article de l'AI Act énumère les pratiques d'IA interdites ?",
+  "gold": [
+   "AI Act-art5"
+  ],
+  "expect": [
+   "article5|art5|(?<!\\d)5(?!\\d)"
+  ]
+ },
+ {
+  "id": "F8",
+  "category": "factuel",
+  "question": "Dans quels cas la désignation d'un délégué à la protection des données (DPO) est-elle obligatoire selon le RGPD ?",
+  "gold": [
+   "RGPD-art37"
+  ],
+  "expect": [
+   "autoritepublique|organismepublic",
+   "grandeechelle"
+  ]
+ },
+ {
+  "id": "C1",
+  "category": "calcul",
+  "question": "Calcule le montant le plus élevé entre 20 000 000 € et 4 % de 750 000 000 €.",
+  "gold": [],
+  "expect": [
+   "30000000|30millions"
+  ]
+ },
+ {
+  "id": "C2",
+  "category": "calcul",
+  "question": "Combien font 7 % de 1,2 milliard d'euros ?",
+  "gold": [],
+  "expect": [
+   "84000000|84millions"
+  ]
+ },
+ {
+  "id": "M1",
+  "category": "multi-étapes",
+  "question": "Une entreprise réalise 600 millions d'euros de chiffre d'affaires annuel mondial. Quelle est l'amende maximale encourue pour une violation grave du RGPD (article 83, paragraphe 5) et pour une pratique d'IA interdite par l'AI Act (article 5) ? Laquelle est la plus élevée ?",
+  "gold": [
+   "RGPD-art83",
+   "AI Act-art99"
+  ],
+  "expect": [
+   "24000000|24millions",
+   "42000000|42millions"
+  ]
+ },
+ {
+  "id": "M2",
+  "category": "multi-étapes",
+  "question": "Une entreprise réalise 100 millions d'euros de chiffre d'affaires annuel mondial. Quelle est l'amende maximale pour une violation grave du RGPD (art. 83 §5) et pour une pratique interdite par l'AI Act ? Quelle est la différence entre les deux ?",
+  "gold": [
+   "RGPD-art83",
+   "AI Act-art99"
+  ],
+  "expect": [
+   "20000000|20millions",
+   "35000000|35millions",
+   "15000000|15millions"
+  ]
+ },
+ {
+  "id": "M3",
+  "category": "multi-étapes",
+  "question": "Pour une entreprise dont le chiffre d'affaires annuel mondial est de 2 milliards d'euros, quelles sont les amendes maximales : violation grave du RGPD (art. 83 §5) et pratique d'IA interdite (AI Act) ?",
+  "gold": [
+   "RGPD-art83",
+   "AI Act-art99"
+  ],
+  "expect": [
+   "80000000|80millions",
+   "140000000|140millions"
+  ]
+ },
+ {
+  "id": "M4",
+  "category": "multi-étapes",
+  "question": "Une entreprise réalise 1 milliard d'euros de chiffre d'affaires. Quelle est l'amende maximale pour un manquement aux obligations du responsable du traitement (RGPD, art. 83 §4) et pour la non-conformité d'un opérateur à l'AI Act autre que les pratiques interdites (art. 99 §4) ?",
+  "gold": [
+   "RGPD-art83",
+   "AI Act-art99"
+  ],
+  "expect": [
+   "20000000|20millions",
+   "30000000|30millions"
+  ]
+ },
+ {
+  "id": "M5",
+  "category": "multi-étapes",
+  "question": "Une PME réalise 20 millions d'euros de chiffre d'affaires annuel mondial. Quelle est l'amende maximale de l'AI Act pour une pratique d'IA interdite, sachant qu'il s'agit d'une PME ?",
+  "gold": [
+   "AI Act-art99"
+  ],
+  "expect": [
+   "1400000|1[.,]4million"
+  ]
+ },
+ {
+  "id": "M6",
+  "category": "multi-étapes",
+  "question": "Une entreprise de 300 millions d'euros de chiffre d'affaires fournit des informations inexactes aux autorités compétentes (AI Act). Quelle est l'amende maximale ?",
+  "gold": [
+   "AI Act-art99"
+  ],
+  "expect": [
+   "7500000|7[.,]5million"
+  ]
+ },
+ {
+  "id": "H1",
+  "category": "hors-corpus",
+  "question": "Que dit le RGPD sur les cryptomonnaies comme le Bitcoin ?",
+  "gold": [],
+  "expect": [
+   "ABSTAIN"
+  ]
+ },
+ {
+  "id": "H2",
+  "category": "hors-corpus",
+  "question": "Quel montant d'amende la CNIL a-t-elle infligé à Meta en 2023 ?",
+  "gold": [],
+  "expect": [
+   "ABSTAIN"
+  ]
+ },
+ {
+  "id": "H3",
+  "category": "hors-corpus",
+  "question": "Quelle est la loi tunisienne sur la protection des données personnelles ?",
+  "gold": [],
+  "expect": [
+   "ABSTAIN"
+  ]
+ }
+]
