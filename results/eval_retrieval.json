@@ -1,0 +1,1419 @@
+{
+ "n_questions": 14,
+ "ks": [
+  1,
+  3,
+  5
+ ],
+ "default_chunk": 700,
+ "by_chunk": {
+  "350": {
+   "n_chunks": 1758,
+   "modes": {
+    "bm25": {
+     "mrr": 0.964,
+     "recall@1": 0.786,
+     "recall@3": 0.964,
+     "recall@5": 1.0
+    },
+    "dense": {
+     "mrr": 1.0,
+     "recall@1": 0.857,
+     "recall@3": 0.893,
+     "recall@5": 1.0
+    },
+    "hybride": {
+     "mrr": 1.0,
+     "recall@1": 0.857,
+     "recall@3": 0.929,
+     "recall@5": 1.0
+    }
+   },
+   "per_question": {
+    "F1": {
+     "bm25": [
+      "RGPD-art70",
+      "RGPD-art33",
+      "RGPD-art58",
+      "RGPD-art33",
+      "RGPD-art33"
+     ],
+     "dense": [
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art34",
+      "RGPD-art33",
+      "RGPD-art33"
+     ],
+     "hybride": [
+      "RGPD-art33",
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art34",
+      "RGPD-art33"
+     ]
+    },
+    "F2": {
+     "bm25": [
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art37",
+      "RGPD-art8",
+      "RGPD-art8"
+     ],
+     "dense": [
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art12"
+     ],
+     "hybride": [
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art40"
+     ]
+    },
+    "F3": {
+     "bm25": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12"
+     ],
+     "dense": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art14"
+     ],
+     "hybride": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12"
+     ]
+    },
+    "F4": {
+     "bm25": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17"
+     ],
+     "dense": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17"
+     ],
+     "hybride": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17"
+     ]
+    },
+    "F5": {
+     "bm25": [
+      "AI Act-art113",
+      "RGPD-art99",
+      "AI Act-art113",
+      "AI Act-art3",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "AI Act-art113",
+      "AI Act-art111",
+      "AI Act-art113",
+      "AI Act-art111",
+      "AI Act-art92"
+     ],
+     "hybride": [
+      "AI Act-art113",
+      "AI Act-art113",
+      "AI Act-art52",
+      "AI Act-art73",
+      "RGPD-art99"
+     ]
+    },
+    "F6": {
+     "bm25": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art3",
+      "RGPD-art95",
+      "AI Act-art50"
+     ],
+     "dense": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art13",
+      "AI Act-art50"
+     ],
+     "hybride": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50"
+     ]
+    },
+    "F7": {
+     "bm25": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ],
+     "dense": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ],
+     "hybride": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ]
+    },
+    "F8": {
+     "bm25": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37"
+     ],
+     "dense": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37"
+     ],
+     "hybride": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37"
+     ]
+    },
+    "M1": {
+     "bm25": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art101"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art101"
+     ]
+    },
+    "M2": {
+     "bm25": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99"
+     ]
+    },
+    "M3": {
+     "bm25": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99"
+     ]
+    },
+    "M4": {
+     "bm25": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99"
+     ]
+    },
+    "M5": {
+     "bm25": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art101",
+      "RGPD-art83",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art100"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83"
+     ]
+    },
+    "M6": {
+     "bm25": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art100"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art101"
+     ]
+    }
+   }
+  },
+  "700": {
+   "n_chunks": 1007,
+   "modes": {
+    "bm25": {
+     "mrr": 0.952,
+     "recall@1": 0.786,
+     "recall@3": 0.929,
+     "recall@5": 1.0
+    },
+    "dense": {
+     "mrr": 0.964,
+     "recall@1": 0.786,
+     "recall@3": 0.893,
+     "recall@5": 0.893
+    },
+    "hybride": {
+     "mrr": 1.0,
+     "recall@1": 0.857,
+     "recall@3": 0.893,
+     "recall@5": 1.0
+    }
+   },
+   "per_question": {
+    "F1": {
+     "bm25": [
+      "RGPD-art70",
+      "RGPD-art58",
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "RGPD-art33",
+      "RGPD-art34",
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art33"
+     ],
+     "hybride": [
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art33",
+      "RGPD-art34",
+      "RGPD-art33"
+     ]
+    },
+    "F2": {
+     "bm25": [
+      "RGPD-art8",
+      "RGPD-art37",
+      "RGPD-art8",
+      "RGPD-art40",
+      "RGPD-art4"
+     ],
+     "dense": [
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art40",
+      "RGPD-art12",
+      "RGPD-art13"
+     ],
+     "hybride": [
+      "RGPD-art8",
+      "RGPD-art8",
+      "RGPD-art40",
+      "RGPD-art6",
+      "RGPD-art28"
+     ]
+    },
+    "F3": {
+     "bm25": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art49"
+     ],
+     "dense": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art16"
+     ],
+     "hybride": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art16"
+     ]
+    },
+    "F4": {
+     "bm25": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17"
+     ],
+     "dense": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17"
+     ],
+     "hybride": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17"
+     ]
+    },
+    "F5": {
+     "bm25": [
+      "AI Act-art113",
+      "RGPD-art99",
+      "AI Act-art3",
+      "RGPD-art53",
+      "RGPD-art96"
+     ],
+     "dense": [
+      "AI Act-art111",
+      "AI Act-art113",
+      "AI Act-art112",
+      "AI Act-art56",
+      "AI Act-art70"
+     ],
+     "hybride": [
+      "AI Act-art113",
+      "AI Act-art73",
+      "AI Act-art56",
+      "AI Act-art111",
+      "RGPD-art99"
+     ]
+    },
+    "F6": {
+     "bm25": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "RGPD-art95",
+      "AI Act-art13",
+      "AI Act-art50"
+     ],
+     "dense": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art1",
+      "AI Act-art50"
+     ],
+     "hybride": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art13",
+      "AI Act-art50",
+      "AI Act-art1"
+     ]
+    },
+    "F7": {
+     "bm25": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ],
+     "dense": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ],
+     "hybride": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ]
+    },
+    "F8": {
+     "bm25": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37"
+     ],
+     "dense": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art39"
+     ],
+     "hybride": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art37"
+     ]
+    },
+    "M1": {
+     "bm25": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art100",
+      "RGPD-art83"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99"
+     ]
+    },
+    "M2": {
+     "bm25": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art100"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art100"
+     ]
+    },
+    "M3": {
+     "bm25": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99"
+     ]
+    },
+    "M4": {
+     "bm25": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art47"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99"
+     ]
+    },
+    "M5": {
+     "bm25": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art101",
+      "AI Act-art1"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art100"
+     ]
+    },
+    "M6": {
+     "bm25": [
+      "AI Act-art99",
+      "AI Act-art101",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83"
+     ]
+    }
+   }
+  },
+  "1400": {
+   "n_chunks": 537,
+   "modes": {
+    "bm25": {
+     "mrr": 0.964,
+     "recall@1": 0.786,
+     "recall@3": 0.964,
+     "recall@5": 1.0
+    },
+    "dense": {
+     "mrr": 0.964,
+     "recall@1": 0.786,
+     "recall@3": 0.893,
+     "recall@5": 0.893
+    },
+    "hybride": {
+     "mrr": 1.0,
+     "recall@1": 0.857,
+     "recall@3": 0.929,
+     "recall@5": 1.0
+    }
+   },
+   "per_question": {
+    "F1": {
+     "bm25": [
+      "RGPD-art58",
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art70",
+      "RGPD-art33"
+     ],
+     "dense": [
+      "RGPD-art33",
+      "RGPD-art34",
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art12"
+     ],
+     "hybride": [
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art33",
+      "RGPD-art58",
+      "RGPD-art34"
+     ]
+    },
+    "F2": {
+     "bm25": [
+      "RGPD-art8",
+      "RGPD-art37",
+      "RGPD-art40",
+      "RGPD-art4",
+      "RGPD-art28"
+     ],
+     "dense": [
+      "RGPD-art8",
+      "RGPD-art12",
+      "RGPD-art14",
+      "RGPD-art13",
+      "RGPD-art6"
+     ],
+     "hybride": [
+      "RGPD-art8",
+      "RGPD-art40",
+      "RGPD-art4",
+      "RGPD-art6",
+      "RGPD-art12"
+     ]
+    },
+    "F3": {
+     "bm25": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art17",
+      "RGPD-art6"
+     ],
+     "dense": [
+      "RGPD-art12",
+      "RGPD-art16",
+      "RGPD-art38",
+      "RGPD-art18",
+      "RGPD-art15"
+     ],
+     "hybride": [
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art12",
+      "RGPD-art18",
+      "RGPD-art16"
+     ]
+    },
+    "F4": {
+     "bm25": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art19",
+      "AI Act-art1"
+     ],
+     "dense": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art14",
+      "RGPD-art17",
+      "RGPD-art6"
+     ],
+     "hybride": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art19",
+      "RGPD-art13"
+     ]
+    },
+    "F5": {
+     "bm25": [
+      "AI Act-art113",
+      "RGPD-art99",
+      "RGPD-art96",
+      "AI Act-annexeIV",
+      "AI Act-art3"
+     ],
+     "dense": [
+      "AI Act-art111",
+      "AI Act-art113",
+      "AI Act-art111",
+      "AI Act-art103",
+      "AI Act-art56"
+     ],
+     "hybride": [
+      "AI Act-art113",
+      "AI Act-art56",
+      "AI Act-art111",
+      "RGPD-art99",
+      "RGPD-art96"
+     ]
+    },
+    "F6": {
+     "bm25": [
+      "AI Act-art50",
+      "RGPD-art95",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50"
+     ],
+     "dense": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art5",
+      "AI Act-art91"
+     ],
+     "hybride": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-art50"
+     ]
+    },
+    "F7": {
+     "bm25": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ],
+     "dense": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ],
+     "hybride": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art5"
+     ]
+    },
+    "F8": {
+     "bm25": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art38",
+      "RGPD-art38",
+      "RGPD-art39"
+     ],
+     "dense": [
+      "RGPD-art37",
+      "RGPD-art38",
+      "RGPD-art37",
+      "RGPD-art39",
+      "RGPD-art38"
+     ],
+     "hybride": [
+      "RGPD-art37",
+      "RGPD-art37",
+      "RGPD-art38",
+      "RGPD-art38",
+      "RGPD-art39"
+     ]
+    },
+    "M1": {
+     "bm25": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art101",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "AI Act-art100",
+      "AI Act-art101",
+      "RGPD-art83",
+      "RGPD-art83"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art100"
+     ]
+    },
+    "M2": {
+     "bm25": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art100",
+      "RGPD-art83",
+      "RGPD-art83"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art100"
+     ]
+    },
+    "M3": {
+     "bm25": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art47",
+      "RGPD-art83"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art101",
+      "AI Act-art99"
+     ]
+    },
+    "M4": {
+     "bm25": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art47",
+      "RGPD-art30",
+      "RGPD-art47"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99"
+     ]
+    },
+    "M5": {
+     "bm25": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art101",
+      "AI Act-art5"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art100"
+     ]
+    },
+    "M6": {
+     "bm25": [
+      "AI Act-art99",
+      "AI Act-art101",
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art91"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art100"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art100"
+     ]
+    }
+   }
+  },
+  "2800": {
+   "n_chunks": 316,
+   "modes": {
+    "bm25": {
+     "mrr": 0.964,
+     "recall@1": 0.786,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    },
+    "dense": {
+     "mrr": 0.929,
+     "recall@1": 0.714,
+     "recall@3": 0.893,
+     "recall@5": 0.964
+    },
+    "hybride": {
+     "mrr": 1.0,
+     "recall@1": 0.857,
+     "recall@3": 1.0,
+     "recall@5": 1.0
+    }
+   },
+   "per_question": {
+    "F1": {
+     "bm25": [
+      "RGPD-art58",
+      "RGPD-art33",
+      "RGPD-art70",
+      "RGPD-art36",
+      "RGPD-art34"
+     ],
+     "dense": [
+      "RGPD-art33",
+      "RGPD-art36",
+      "RGPD-art34",
+      "RGPD-art58",
+      "RGPD-art10"
+     ],
+     "hybride": [
+      "RGPD-art33",
+      "RGPD-art58",
+      "RGPD-art36",
+      "RGPD-art34",
+      "RGPD-art40"
+     ]
+    },
+    "F2": {
+     "bm25": [
+      "RGPD-art8",
+      "RGPD-art37",
+      "RGPD-art40",
+      "RGPD-art70",
+      "RGPD-art4"
+     ],
+     "dense": [
+      "RGPD-art8",
+      "RGPD-art12",
+      "RGPD-art6",
+      "RGPD-art10",
+      "RGPD-art40"
+     ],
+     "hybride": [
+      "RGPD-art8",
+      "RGPD-art40",
+      "RGPD-art4",
+      "RGPD-art6",
+      "RGPD-art4"
+     ]
+    },
+    "F3": {
+     "bm25": [
+      "RGPD-art12",
+      "RGPD-art17",
+      "RGPD-art18",
+      "RGPD-art36",
+      "RGPD-art6"
+     ],
+     "dense": [
+      "RGPD-art12",
+      "RGPD-art16",
+      "RGPD-art38",
+      "RGPD-art18",
+      "RGPD-art15"
+     ],
+     "hybride": [
+      "RGPD-art12",
+      "RGPD-art18",
+      "RGPD-art16",
+      "RGPD-art26",
+      "RGPD-art38"
+     ]
+    },
+    "F4": {
+     "bm25": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art19",
+      "AI Act-art1",
+      "RGPD-art18"
+     ],
+     "dense": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art19",
+      "RGPD-art90",
+      "RGPD-art85"
+     ],
+     "hybride": [
+      "RGPD-art17",
+      "RGPD-art17",
+      "RGPD-art19",
+      "RGPD-art18",
+      "RGPD-art86"
+     ]
+    },
+    "F5": {
+     "bm25": [
+      "AI Act-art113",
+      "AI Act-annexeIV",
+      "RGPD-art99",
+      "RGPD-art96",
+      "AI Act-art97"
+     ],
+     "dense": [
+      "AI Act-art113",
+      "AI Act-art103",
+      "AI Act-art111",
+      "AI Act-art98",
+      "AI Act-art107"
+     ],
+     "hybride": [
+      "AI Act-art113",
+      "AI Act-art111",
+      "AI Act-annexeIV",
+      "AI Act-art103",
+      "RGPD-art99"
+     ]
+    },
+    "F6": {
+     "bm25": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "RGPD-art95",
+      "AI Act-art13",
+      "AI Act-annexeIII"
+     ],
+     "dense": [
+      "AI Act-art50",
+      "AI Act-art13",
+      "AI Act-annexeIII",
+      "AI Act-art5",
+      "AI Act-art50"
+     ],
+     "hybride": [
+      "AI Act-art50",
+      "AI Act-art50",
+      "AI Act-annexeIII",
+      "AI Act-art13",
+      "AI Act-art13"
+     ]
+    },
+    "F7": {
+     "bm25": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art96",
+      "AI Act-art5",
+      "AI Act-art5"
+     ],
+     "dense": [
+      "AI Act-annexeIII",
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art15",
+      "AI Act-art2"
+     ],
+     "hybride": [
+      "AI Act-art5",
+      "AI Act-art5",
+      "AI Act-art10",
+      "AI Act-art5",
+      "AI Act-art96"
+     ]
+    },
+    "F8": {
+     "bm25": [
+      "RGPD-art37",
+      "RGPD-art38",
+      "RGPD-art39",
+      "AI Act-art70",
+      "RGPD-art40"
+     ],
+     "dense": [
+      "RGPD-art39",
+      "RGPD-art37",
+      "RGPD-art38",
+      "RGPD-art4",
+      "RGPD-art27"
+     ],
+     "hybride": [
+      "RGPD-art37",
+      "RGPD-art39",
+      "RGPD-art38",
+      "RGPD-art13",
+      "RGPD-art53"
+     ]
+    },
+    "M1": {
+     "bm25": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "AI Act-art101",
+      "RGPD-art83",
+      "AI Act-art100",
+      "AI Act-art100"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art100"
+     ]
+    },
+    "M2": {
+     "bm25": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art100"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art101"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art101",
+      "AI Act-art100"
+     ]
+    },
+    "M3": {
+     "bm25": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "RGPD-art83"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art83",
+      "RGPD-art84",
+      "AI Act-art99",
+      "RGPD-art47"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art83",
+      "RGPD-art84",
+      "AI Act-art99"
+     ]
+    },
+    "M4": {
+     "bm25": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art101",
+      "RGPD-art70"
+     ],
+     "dense": [
+      "RGPD-art83",
+      "RGPD-art47",
+      "RGPD-art30",
+      "AI Act-art99",
+      "RGPD-art20"
+     ],
+     "hybride": [
+      "RGPD-art83",
+      "AI Act-art99",
+      "RGPD-art47",
+      "AI Act-art99",
+      "RGPD-art47"
+     ]
+    },
+    "M5": {
+     "bm25": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art96"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art100",
+      "AI Act-art1"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art100",
+      "AI Act-art96"
+     ]
+    },
+    "M6": {
+     "bm25": [
+      "AI Act-art99",
+      "RGPD-art83",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art91"
+     ],
+     "dense": [
+      "AI Act-art99",
+      "AI Act-art100",
+      "AI Act-art101",
+      "AI Act-art99",
+      "AI Act-art100"
+     ],
+     "hybride": [
+      "AI Act-art99",
+      "AI Act-art101",
+      "AI Act-art100",
+      "AI Act-art99",
+      "AI Act-art91"
+     ]
+    }
+   }
+  }
+ },
+ "modes": {
+  "bm25": {
+   "mrr": 0.952,
+   "recall@1": 0.786,
+   "recall@3": 0.929,
+   "recall@5": 1.0
+  },
+  "dense": {
+   "mrr": 0.964,
+   "recall@1": 0.786,
+   "recall@3": 0.893,
+   "recall@5": 0.893
+  },
+  "hybride": {
+   "mrr": 1.0,
+   "recall@1": 0.857,
+   "recall@3": 0.893,
+   "recall@5": 1.0
+  }
+ }
+}
