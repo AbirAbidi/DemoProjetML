@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire RAG × Agentic AI</title>
+<style>
+:root{--bg:#f7f5ff;--panel:#fff;--line:#ddd6fe;--txt:#1b1740;--mut:#5b5790;--acc:#7c3aed;--acc2:#a78bfa;--ok:#0f9d6b;--ko:#d1344a;--warn:#b45309;--code:#efeafe;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(247,245,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:.6rem 1.2rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+h1{font-size:1.1rem;margin:0;white-space:nowrap}h1 b{color:var(--acc)}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav button{border:1px solid transparent;background:none;color:var(--mut);padding:.4rem .8rem;border-radius:99px;cursor:pointer;font:inherit;font-weight:600}
+nav button:hover{background:#ede9fe}nav button.on{background:var(--acc);color:#fff}
+.sp{flex:1}.sel{display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:var(--mut)}
+select,input,textarea,button{font:inherit;color:var(--txt)}
+select,textarea,input[type=text]{border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;background:#fff}
+main{max-width:1280px;margin:0 auto;padding:1.2rem}
+section{display:none}section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.2rem;box-shadow:0 2px 10px rgba(124,58,237,.05)}
+.grid{display:grid;gap:1rem}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+h2{margin:.2rem 0 .6rem;font-size:1.35rem}h3{margin:.2rem 0 .5rem;font-size:1.05rem;color:var(--acc)}
+.mut{color:var(--mut);font-size:.9rem}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:.55rem 1rem;font-weight:700;cursor:pointer}
+.btn:hover{background:#6d28d9}.btn:disabled{opacity:.5;cursor:wait}.btn.ghost{background:#ede9fe;color:var(--acc)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.2rem .7rem;font-size:.82rem;cursor:pointer;color:var(--mut)}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.ctl{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}.ctl label{font-size:.88rem;color:var(--mut);display:flex;gap:.4rem;align-items:center}
+textarea{width:100%;min-height:74px;resize:vertical}
+.pipe{display:flex;gap:.3rem;flex-wrap:wrap;margin:.8rem 0}
+.pipe div{flex:1;min-width:120px;text-align:center;padding:.5rem .4rem;border-radius:12px;border:1px dashed var(--line);font-size:.82rem;color:var(--mut);position:relative;transition:.25s}
+.pipe div.on{border:1px solid var(--acc);color:var(--acc);background:#f3efff;font-weight:700}
+.pipe div.done{border:1px solid var(--ok);color:var(--ok);background:#ecfdf5}
+.hit{border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;margin:.45rem 0;background:#fff;cursor:pointer;transition:.2s}
+.hit:hover{border-color:var(--acc2)}.hit.flash{box-shadow:0 0 0 3px var(--acc2)}
+.hit .t{font-weight:700;font-size:.88rem}.hit .m{font-size:.76rem;color:var(--mut)}
+.hit .x{display:none;margin-top:.4rem;font-size:.84rem;white-space:pre-wrap;max-height:220px;overflow:auto;background:var(--code);border-radius:8px;padding:.5rem}
+.hit.open .x{display:block}
+.bar{height:6px;border-radius:4px;background:#ede9fe;margin-top:.3rem}.bar i{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.badge{display:inline-block;padding:0 .45rem;border-radius:8px;background:var(--acc);color:#fff;font-size:.75rem;font-weight:700;cursor:pointer;margin:0 .1rem}
+.pill{display:inline-block;border-radius:99px;padding:.1rem .6rem;font-size:.78rem;font-weight:700;background:#ede9fe;color:var(--acc);margin:.1rem .2rem .1rem 0}
+.pill.ok{background:#d1fae5;color:var(--ok)}.pill.ko{background:#ffe4e8;color:var(--ko)}
+.ans{background:#faf8ff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:.7rem .9rem;white-space:pre-wrap;min-height:48px}
+pre{background:var(--code);border-radius:10px;padding:.7rem;overflow:auto;font-size:.8rem;max-height:300px;white-space:pre-wrap}
+.tl{position:relative;margin-left:1rem;border-left:3px solid var(--line);padding-left:1.1rem}
+.ev{position:relative;margin:.7rem 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;animation:in .3s}
+.ev::before{content:"";position:absolute;left:-1.55rem;top:.8rem;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.ev.tool::before{background:var(--warn)}.ev.obs::before{background:var(--ok)}.ev.final{border-color:var(--ok);background:#f0fdf8}.ev.final::before{background:var(--ok);width:16px;height:16px;left:-1.65rem}
+.ev .k{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.ev code{background:var(--code);border-radius:6px;padding:.05rem .35rem;font-size:.84rem}
+.ev .o{font-size:.82rem;white-space:pre-wrap;max-height:160px;overflow:auto;background:var(--code);border-radius:8px;padding:.4rem;margin-top:.3rem}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.spin{display:inline-block;width:14px;height:14px;border:3px solid #ddd6fe;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:.4rem}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stat{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0}.stat div{background:#f3efff;border-radius:10px;padding:.3rem .7rem;font-size:.82rem;color:var(--mut)}.stat b{color:var(--txt);font-size:1rem}
+.sys{display:flex;flex-direction:column;gap:.5rem}.sys h3{display:flex;align-items:center;gap:.5rem}
+.arch{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;font-size:.85rem;margin:.4rem 0}
+.arch span{background:#f3efff;border:1px solid var(--line);border-radius:10px;padding:.25rem .55rem}.arch i{color:var(--acc);font-style:normal;font-weight:800}
+.arch .no{background:#fff0f2;border-color:#fecdd3;color:var(--ko)}.arch .yes{background:#ecfdf5;border-color:#a7f3d0;color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:.35rem .6rem;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-size:.78rem;text-transform:uppercase}
+.err{color:var(--ko);font-weight:600}.hide{display:none}
+.legend{display:flex;gap:.8rem;font-size:.8rem;color:var(--mut);flex-wrap:wrap;margin:.3rem 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+details summary{cursor:pointer;color:var(--acc);font-weight:600;margin:.4rem 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratoire <b>RAG × Agentic AI</b></h1>
+  <nav id="nav"></nav>
+  <div class="sp"></div>
+  <div class="sel">Modèle <select id="model"></select><span id="status" class="mut"></span></div>
+</header>
+<main>
+
+<section id="s-home" class="on">
+  <div class="card">
+    <h2>Un assistant sur le RGPD et l'AI Act, en 4 versions</h2>
+    <p>Corpus : texte officiel français du <b>RGPD</b> (Règlement UE 2016/679) et de l'<b>AI Act</b> (Règlement UE 2024/1689), découpé par article. Même question, quatre architectures : chacune a un onglet pour l'explorer seule, puis l'onglet <b>Comparaison</b> les met côte à côte.</p>
+    <p class="mut" id="corpus"></p>
+  </div>
+  <div class="grid g4" style="margin-top:1rem">
+    <div class="card sys"><h3>1 · LLM seul</h3>
+      <div class="arch"><span>Question</span><i>→</i><span>LLM</span><i>→</i><span>Réponse</span></div>
+      <div class="arch"><span class="no">✗ documents</span><span class="no">✗ outils</span></div>
+      <p class="mut">Répond avec sa mémoire. Rapide, mais peut halluciner des chiffres et ne cite rien.</p></div>
+    <div class="card sys"><h3>2 · RAG</h3>
+      <div class="arch"><span>Question</span><i>→</i><span>Recherche</span><i>→</i><span>Passages</span><i>→</i><span>LLM</span></div>
+      <div class="arch"><span class="yes">✓ documents</span><span class="no">✗ calcul</span></div>
+      <p class="mut">Un seul passage de recherche, puis génération citée. Fiable pour les faits, limité pour les questions à plusieurs étapes.</p></div>
+    <div class="card sys"><h3>3 · Agent</h3>
+      <div class="arch"><span>Question</span><i>→</i><span>LLM</span><i>⇄</i><span>Calculatrice</span></div>
+      <div class="arch"><span class="no">✗ documents</span><span class="yes">✓ calcul</span></div>
+      <p class="mut">Boucle raisonner-agir-observer. Calcule juste, mais ne connaît pas les textes.</p></div>
+    <div class="card sys"><h3>4 · Agentic RAG</h3>
+      <div class="arch"><span>Question</span><i>→</i><span>LLM</span><i>⇄</i><span>Recherche RAG</span><span>Article</span><span>Calculatrice</span></div>
+      <div class="arch"><span class="yes">✓ documents</span><span class="yes">✓ calcul</span></div>
+      <p class="mut">Le RAG devient un outil : l'agent cherche chaque fait, calcule, puis conclut.</p></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><h3>Comment l'utiliser</h3>
+    <ol><li><b>RAG</b> : comparer BM25, dense et hybride, voir le prompt envoyé au modèle.</li>
+    <li><b>Agent</b> et <b>Agentic RAG</b> : suivre la boucle étape par étape, en direct.</li>
+    <li><b>Comparaison</b> : une question, quatre systèmes, mêmes métriques.</li>
+    <li><b>Évaluation</b> : résultats mesurés sur 19 questions (Recall@k, MRR, taux de réussite).</li></ol>
+    <p class="mut">Tout est exécuté localement. Un petit modèle sur CPU peut mettre plusieurs dizaines de secondes par étape.</p></div>
+</section>
+
+<section id="s-rag">
+  <div class="card">
+    <h2>RAG seul</h2>
+    <div class="chips" data-q="rag"></div>
+    <textarea id="rag-q" placeholder="Posez une question sur le RGPD ou l'AI Act…"></textarea>
+    <div class="ctl">
+      <label>Recherche <select id="rag-mode"><option>hybride</option><option>bm25</option><option>dense</option></select></label>
+      <label>k = <input type="range" id="rag-k" min="1" max="10" value="5"><b id="rag-kv">5</b></label>
+      <button class="btn ghost" id="rag-cmp">Comparer les 3 recherches</button>
+      <button class="btn" id="rag-go">Répondre avec le RAG</button>
+    </div>
+    <div class="pipe" id="rag-pipe"><div>1 · Question</div><div>2 · Recherche BM25 + dense</div><div>3 · Fusion / top-k</div><div>4 · Prompt augmenté</div><div>5 · Génération</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:1rem">
+    <div class="card"><h3>Réponse</h3><div id="rag-ans" class="ans mut">—</div><div class="stat" id="rag-stat"></div>
+      <details><summary>Voir le prompt envoyé au modèle</summary><pre id="rag-prompt"></pre></details></div>
+    <div class="card"><h3>Passages récupérés <span class="mut" id="rag-hm"></span></h3><div id="rag-hits" class="mut">—</div></div>
+  </div>
+  <div id="rag-cmpbox" class="card hide" style="margin-top:1rem"><h3>Les trois méthodes de recherche, côte à côte</h3>
+    <p class="mut">Rang BM25 / rang dense affichés sur chaque passage : la fusion (RRF) remonte ce sur quoi les deux méthodes s'accordent.</p>
+    <div class="grid g3" id="rag-cmp3"></div></div>
+</section>
+
+<section id="s-agent"></section>
+<section id="s-agentrag"></section>
+
+<section id="s-cmp">
+  <div class="card"><h2>Comparaison des 4 systèmes</h2>
+    <div class="chips" data-q="cmp"></div>
+    <textarea id="cmp-q" placeholder="Une question, quatre architectures…"></textarea>
+    <div class="ctl"><button class="btn" id="cmp-go">Lancer les 4 systèmes</button><span class="mut" id="cmp-st"></span></div>
+    <p class="mut">Les systèmes s'exécutent l'un après l'autre (un seul modèle local). Le badge ✓/✗ n'apparaît que pour les questions du jeu d'évaluation (réponse attendue connue).</p></div>
+  <div class="grid g4" id="cmp-cols" style="margin-top:1rem"></div>
+  <div class="card hide" id="cmp-sum" style="margin-top:1rem"><h3>Lecture</h3><div id="cmp-bars"></div></div>
+</section>
+
+<section id="s-eval">
+  <div class="card"><h2>Évaluation mesurée</h2><p class="mut" id="ev-note"></p></div>
+  <div class="grid g2" style="margin-top:1rem">
+    <div class="card"><h3>Récupération (sans LLM)</h3><div id="ev-ret"></div></div>
+    <div class="card"><h3>Taux de réussite par système et par catégorie</h3><div id="ev-sys"></div></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><h3>Coût moyen par question</h3><div id="ev-cost"></div></div>
+  <div class="card" style="margin-top:1rem"><h3>Détail par question</h3><div id="ev-detail"></div></div>
+</section>
+
+</main>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const SYS={llm:'LLM seul',rag:'RAG',agent:'Agent',agent_rag:'Agentic RAG'};
+let INFO=null;
+const model=()=>$('#model').value||null;
+
+/* ---------- navigation ---------- */
+const TABS=[['home','Vue d’ensemble'],['rag','RAG'],['agent','Agent'],['agentrag','Agentic RAG'],['cmp','Comparaison'],['eval','Évaluation']];
+TABS.forEach(([id,l],i)=>{const b=E('button',i?'':'on',l);b.onclick=()=>show(id);b.dataset.t=id;$('#nav').append(b)});
+function show(id){$$('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));if(id==='eval')loadEval();location.hash=id}
+
+async function api(u,body){const r=await fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});if(!r.ok)throw new Error(await r.text());return r.json()}
+function stream(url,on){const es=new EventSource(url);return new Promise(res=>{es.onmessage=m=>{const e=JSON.parse(m.data);on(e);if(e.type==='final'||e.type==='done'||e.type==='error'){es.close();res(e)}};es.onerror=()=>{es.close();res({type:'error'})}})}
+
+/* ---------- exemples ---------- */
+const SHOW=['F1','F5','C1','M1','M5','H1'];
+function chips(){$$('.chips').forEach(c=>{INFO.questions.filter(q=>SHOW.includes(q.id)).forEach(q=>{const b=E('span','chip',esc(q.question.length>62?q.question.slice(0,60)+'…':q.question));b.title=q.question;b.onclick=()=>{const t=c.dataset.q==='rag'?$('#rag-q'):c.dataset.q==='cmp'?$('#cmp-q'):$('#'+c.dataset.q+'-q');t.value=q.question};c.append(b)})})}
+
+/* ---------- RAG ---------- */
+const pipe=n=>$$('#rag-pipe div').forEach((d,i)=>{d.className=i<n?'done':i===n?'on':''});
+function hitCard(h,i,max){
+  const d=E('div','hit');d.id='';
+  d.innerHTML=`<div class="t">[${i}] ${esc(h.title)}</div><div class="m">${esc(h.id)} · score ${h.score} · BM25 ${h.bm25_rank?'#'+h.bm25_rank:'—'} · dense ${h.dense_rank?'#'+h.dense_rank:'—'} (${h.dense})</div><div class="bar"><i style="width:${Math.max(4,100*h.score/max)}%"></i></div><div class="x">${esc(h.text)}</div>`;
+  d.onclick=()=>d.classList.toggle('open');return d}
+function renderHits(box,hits){box.innerHTML='';const max=Math.max(...hits.map(h=>h.score),1e-9);hits.forEach((h,i)=>box.append(hitCard(h,i+1,max)))}
+function cited(el,text,hitsBox){
+  el.innerHTML='';text.split(/(\[\d+(?:\s*,\s*\d+)*\])/).forEach(p=>{
+    const m=p.match(/^\[(\d+(?:\s*,\s*\d+)*)\]$/);
+    if(!m)return el.append(document.createTextNode(p));
+    m[1].split(',').forEach(n=>{const b=E('span','badge',n.trim());b.onclick=()=>{const c=hitsBox.children[+n-1];if(c){c.classList.add('open','flash');c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>c.classList.remove('flash'),1500)}};el.append(b)})})}
+$('#rag-k').oninput=e=>$('#rag-kv').textContent=e.target.value;
+$('#rag-go').onclick=async()=>{
+  const q=$('#rag-q').value.trim();if(!q)return;const btn=$('#rag-go');btn.disabled=true;
+  $('#rag-ans').innerHTML='<span class="spin"></span>Recherche…';$('#rag-stat').innerHTML='';pipe(1);
+  try{
+    const r0=await api('/api/rag',{question:q,mode:$('#rag-mode').value,k:+$('#rag-k').value,generate:false});
+    pipe(3);renderHits($('#rag-hits'),r0.hits);$('#rag-hm').textContent=`(${$('#rag-mode').value}, ${r0.retrieval_seconds}s)`;
+    $('#rag-prompt').textContent=r0.prompt.map(m=>'['+m.role.toUpperCase()+']\n'+m.content).join('\n\n');
+    $('#rag-ans').innerHTML='<span class="spin"></span>Génération par le modèle…';pipe(4);
+    const r=await api('/api/rag',{question:q,mode:$('#rag-mode').value,k:+$('#rag-k').value,model:model()});
+    cited($('#rag-ans'),r.answer,$('#rag-hits'));pipe(5);
+    $('#rag-stat').innerHTML=`<div>Durée <b>${r.seconds}s</b></div><div>Tokens prompt <b>${r.prompt_tokens}</b></div><div>Tokens réponse <b>${r.completion_tokens}</b></div><div>Modèle <b>${esc(r.model)}</b></div>`;
+  }catch(e){$('#rag-ans').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+  btn.disabled=false};
+$('#rag-cmp').onclick=async()=>{
+  const q=$('#rag-q').value.trim();if(!q)return;pipe(1);
+  const r=await api('/api/search',{question:q,k:+$('#rag-k').value});pipe(3);
+  $('#rag-cmpbox').classList.remove('hide');const g=$('#rag-cmp3');g.innerHTML='';
+  [['bm25','BM25 (mots-clés)'],['dense','Dense (embeddings e5)'],['hybride','Hybride (RRF)']].forEach(([m,l])=>{const c=E('div','card');c.append(E('h3','',l));const b=E('div');renderHits(b,r.results[m]);c.append(b);g.append(c)})};
+
+/* ---------- Agent (2 onglets, même composant) ---------- */
+function agentTab(secId,kind,title,intro,tools,example){
+  const s=$('#'+secId);
+  s.innerHTML=`<div class="card"><h2>${title}</h2><p>${intro}</p>
+   <div class="arch">${tools.map(t=>`<span class="${t[1]}">${t[0]}</span>`).join('')}</div>
+   <div class="chips" data-q="${kind}"></div><textarea id="${kind}-q"></textarea>
+   <div class="ctl"><label>Étapes max <input type="range" id="${kind}-ms" min="2" max="8" value="6"><b id="${kind}-msv">6</b></label><button class="btn" id="${kind}-go">Lancer l’agent</button></div>
+   <div class="stat" id="${kind}-stat"></div></div>
+   <div class="grid g2" style="margin-top:1rem"><div class="card"><h3>Trace d’exécution (en direct)</h3><div class="tl" id="${kind}-tl"><span class="mut">Les étapes apparaîtront ici.</span></div></div>
+   <div class="card"><h3>Réponse finale</h3><div class="ans mut" id="${kind}-ans">—</div><h3 style="margin-top:1rem">Sources consultées</h3><div id="${kind}-src" class="mut">—</div></div></div>`;
+  $(`#${kind}-ms`).oninput=e=>$(`#${kind}-msv`).textContent=e.target.value;
+  $(`#${kind}-go`).onclick=async()=>{
+    const q=$(`#${kind}-q`).value.trim();if(!q)return;const btn=$(`#${kind}-go`);btn.disabled=true;
+    const tl=$(`#${kind}-tl`);tl.innerHTML='';$(`#${kind}-ans`).innerHTML='<span class="spin"></span>L’agent réfléchit…';$(`#${kind}-src`).textContent='—';$(`#${kind}-stat`).innerHTML='';
+    const add=(c,h)=>{const e=E('div','ev '+c,h);tl.append(e);e.scrollIntoView({block:'nearest',behavior:'smooth'});return e};
+    const url=`/api/agent/stream?question=${encodeURIComponent(q)}&kind=${kind==='ag'?'agent':'agent_rag'}&max_steps=${$(`#${kind}-ms`).value}`+(model()?`&model=${encodeURIComponent(model())}`:'');
+    const last=await stream(url,e=>{
+      if(e.type==='step')add('',`<div class="k">Étape ${e.step} · ${e.seconds}s · ${e.prompt_tokens} tokens de contexte</div>${e.thought?'<div>'+esc(e.thought)+'</div>':'<div class="mut">Le modèle décide de la suite…</div>'}`);
+      else if(e.type==='tool_call')add('tool',`<div class="k">Action</div><code>${esc(e.name)}(${esc(JSON.stringify(e.args))})</code>`);
+      else if(e.type==='observation')add('obs',`<div class="k">Observation${e.n_hits?` · ${e.n_hits} passages`:''}</div><div class="o">${esc(e.text)}</div>`);
+      else if(e.type==='final')add('final',`<div class="k">Réponse finale</div>`+esc(e.answer));
+      else if(e.type==='error')add('',`<span class="err">${esc(e.message||'erreur')}</span>`)});
+    if(last.type==='final'){$(`#${kind}-ans`).textContent=last.answer;$(`#${kind}-stat`).innerHTML=`<div>Étapes <b>${last.steps}</b></div><div>Appels d’outils <b>${last.tool_calls}</b></div><div>Tokens <b>${last.prompt_tokens+last.completion_tokens}</b></div><div>Durée <b>${last.seconds}s</b></div>`;
+      const sb=$(`#${kind}-src`);sb.innerHTML=last.sources.length?'':'Aucune (cet agent n’a pas accès aux documents).';last.sources.forEach(x=>{const d=E('div','hit',`<div class="t">${esc(x.title)}</div><div class="x">${esc(x.text)}…</div>`);d.onclick=()=>d.classList.toggle('open');sb.append(d)})}
+    else $(`#${kind}-ans`).innerHTML='<span class="err">Erreur : vérifiez qu’Ollama est lancé.</span>';
+    btn.disabled=false};
+}
+agentTab('s-agent','ag','Agent seul','Un agent qui raisonne et utilise des outils, mais <b>sans accès aux documents</b> : il doit retrouver les seuils d’amende de mémoire.',[['Question',''],['LLM',''],['Calculatrice','yes'],['Documents','no']]);
+agentTab('s-agentrag','ar','Agentic RAG : l’agent utilise le RAG comme outil','Même boucle, mais l’agent dispose de la <b>recherche dans les textes officiels</b>. Il décide quand chercher, quoi chercher, et peut enchaîner plusieurs recherches puis calculer.',[['Question',''],['LLM',''],['rechercher_documents','yes'],['lire_article','yes'],['calculatrice','yes']]);
+
+/* ---------- Comparaison ---------- */
+$('#cmp-go').onclick=async()=>{
+  const q=$('#cmp-q').value.trim();if(!q)return;const btn=$('#cmp-go');btn.disabled=true;
+  const cols=$('#cmp-cols');cols.innerHTML='';$('#cmp-sum').classList.add('hide');
+  const box={};Object.keys(SYS).forEach(k=>{const c=E('div','card sys');c.innerHTML=`<h3>${SYS[k]}</h3><div class="mut">En attente…</div>`;cols.append(c);box[k]=c});
+  const res={};
+  await stream(`/api/compare/stream?question=${encodeURIComponent(q)}`+(model()?`&model=${encodeURIComponent(model())}`:''),e=>{
+    if(e.type==='start'){box[e.system].innerHTML=`<h3>${SYS[e.system]}</h3><div><span class="spin"></span>Exécution…</div>`;$('#cmp-st').textContent='En cours : '+SYS[e.system]}
+    if(e.type==='result'){res[e.system]=e;const c=box[e.system];
+      const v=e.ok===null?'':e.ok?'<span class="pill ok">✓ conforme</span>':'<span class="pill ko">✗ non conforme</span>';
+      c.innerHTML=`<h3>${SYS[e.system]} ${v}</h3><div class="ans">${esc(e.answer)}</div><div class="stat"><div>Durée <b>${e.seconds}s</b></div><div>Tokens <b>${e.tokens}</b></div><div>Étapes <b>${e.steps}</b></div><div>Outils <b>${e.tool_calls}</b></div></div><div class="mut">Sources : ${e.sources.length?[...new Set(e.sources.map(s=>s.split('#')[0]))].map(s=>`<span class="pill">${esc(s)}</span>`).join(''):'aucune'}</div>`}
+    if(e.type==='done')$('#cmp-st').textContent='Terminé.'});
+  const mx=f=>Math.max(...Object.values(res).map(r=>r[f]),1e-9);
+  $('#cmp-bars').innerHTML=['seconds','tokens','steps'].map((f,i)=>`<div style="margin:.5rem 0"><b>${['Durée (s)','Tokens','Étapes'][i]}</b>`+Object.keys(SYS).filter(k=>res[k]).map(k=>`<div style="display:flex;gap:.6rem;align-items:center"><span style="width:110px" class="mut">${SYS[k]}</span><div class="bar" style="flex:1"><i style="width:${100*res[k][f]/mx(f)}%"></i></div><span style="width:60px">${res[k][f]}</span></div>`).join('')+'</div>').join('');
+  $('#cmp-sum').classList.remove('hide');btn.disabled=false};
+
+/* ---------- Évaluation ---------- */
+function groupBars(el,cats,series,fmt=v=>Math.round(v*100)+'%',max=1){
+  const cols=['#7c3aed','#a78bfa','#0d9488','#f59e0b'];const W=Math.max(520,cats.length*150),H=230,pad=34;
+  const bw=(W-pad*2)/cats.length,sw=Math.min(36,(bw-16)/series.length);let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px">`;
+  for(let i=0;i<=4;i++){const y=H-pad-(H-pad*2)*i/4;s+=`<line x1="${pad}" x2="${W-pad/2}" y1="${y}" y2="${y}" stroke="#ede9fe"/><text x="${pad-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#5b5790">${fmt(max*i/4)}</text>`}
+  cats.forEach((c,ci)=>{const x0=pad+ci*bw+bw/2-sw*series.length/2;
+    series.forEach((se,si)=>{const v=se.values[ci];if(v==null)return;const h=(H-pad*2)*Math.min(v,max)/max;
+      s+=`<rect x="${x0+si*sw}" y="${H-pad-h}" width="${sw-3}" height="${h}" rx="4" fill="${cols[si%4]}"><title>${se.name} · ${c} : ${fmt(v)}</title></rect><text x="${x0+si*sw+sw/2-1.5}" y="${H-pad-h-4}" font-size="10" text-anchor="middle" fill="#1b1740">${fmt(v)}</text>`});
+    s+=`<text x="${pad+ci*bw+bw/2}" y="${H-10}" font-size="12" text-anchor="middle" fill="#1b1740">${c}</text>`});
+  el.innerHTML=s+'</svg><div class="legend">'+series.map((se,i)=>`<span><i style="background:${cols[i%4]}"></i>${se.name}</span>`).join('')+'</div>'}
+let EV=null;
+async function loadEval(){
+  if(EV)return;EV=await api('/api/results');const R=EV.eval_retrieval,S=EV.eval_systems;
+  $('#ev-note').textContent=R?`Jeu de ${INFO.questions.length} questions (8 factuelles, 2 calculs, 6 multi-étapes, 3 hors corpus). Évaluation à base de règles, sans modèle-juge. Petit jeu : lisez les écarts avec prudence.`:'Aucun résultat : exécutez « python eval_run.py all ».';
+  if(R){const ms=['bm25','dense','hybride'],ks=['recall@1','recall@3','recall@5','mrr'];
+    groupBars($('#ev-ret'),['Recall@1','Recall@3','Recall@5','MRR'],ms.map(m=>({name:m,values:ks.map(k=>R.modes[m][k])})),v=>v.toFixed(2))}
+  if(S&&S.records.length){const cats=['factuel','calcul','multi-étapes','hors-corpus'],sy=Object.keys(SYS);
+    const rate=(sys,cat)=>{const r=S.records.filter(x=>x.system===sys&&(!cat||x.category===cat));return r.length?r.filter(x=>x.ok).length/r.length:null};
+    groupBars($('#ev-sys'),['Global',...cats],sy.map(k=>({name:SYS[k],values:[rate(k),...cats.map(c=>rate(k,c))]})));
+    const avg=(sys,f)=>{const r=S.records.filter(x=>x.system===sys);return r.length?r.reduce((a,b)=>a+b[f],0)/r.length:0};
+    $('#ev-cost').innerHTML=`<table><tr><th>Système</th><th>Questions</th><th>Réussite</th><th>Durée moy. (s)</th><th>Tokens moy.</th><th>Étapes moy.</th></tr>`+sy.map(k=>`<tr><td>${SYS[k]}</td><td>${S.records.filter(x=>x.system===k).length}</td><td>${Math.round(100*(rate(k)||0))}%</td><td>${avg(k,'seconds').toFixed(1)}</td><td>${Math.round(avg(k,'tokens'))}</td><td>${avg(k,'steps').toFixed(1)}</td></tr>`).join('')+`</table><p class="mut">Modèle : ${esc(S.model)} · température ${S.temperature}</p>`;
+    const qs=INFO.questions;$('#ev-detail').innerHTML=`<table><tr><th>Question</th>${sy.map(k=>`<th>${SYS[k]}</th>`).join('')}</tr>`+qs.map(q=>`<tr><td title="${esc(q.question)}">${q.id} · ${esc(q.question.slice(0,70))}…</td>`+sy.map(k=>{const r=S.records.find(x=>x.qid===q.id&&x.system===k);return `<td>${r?(r.ok?'<span class="pill ok">✓</span>':'<span class="pill ko">✗</span>'):'—'}</td>`}).join('')+'</tr>').join('')+'</table>'}
+  else{$('#ev-sys').innerHTML='<p class="mut">Pas encore de résultats de bout en bout.</p>'}}
+
+/* ---------- init ---------- */
+(async()=>{
+  try{INFO=await api('/api/info')}catch(e){$('#status').textContent='serveur indisponible';return}
+  const sel=$('#model');INFO.models.filter(m=>!m.includes(':cloud')).forEach(m=>sel.append(E('option','',esc(m))));sel.value=INFO.default_model;
+  $('#corpus').textContent=`${INFO.n_articles} articles (${INFO.docs.join(' + ')}) · ${INFO.n_chunks} passages indexés · embeddings multilingual-e5-small · modèle de génération local via Ollama`;
+  chips();const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))show(h)})();
+</script>
+</body>
+</html>
